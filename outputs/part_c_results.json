@@ -1,0 +1,541 @@
+{
+  "segmentation": {
+    "n_subscribers": 2400,
+    "features": [
+      "tenure_months",
+      "hours_watched_per_week",
+      "monthly_recharge_inr"
+    ],
+    "missing_counts": {
+      "tenure_months": 0,
+      "hours_watched_per_week": 0,
+      "monthly_recharge_inr": 0
+    },
+    "final_k": 4,
+    "random_state": 42,
+    "k_sweep": [
+      {
+        "k": 2,
+        "inertia": 3728.22,
+        "silhouette": 0.4199
+      },
+      {
+        "k": 3,
+        "inertia": 2812.96,
+        "silhouette": 0.3464
+      },
+      {
+        "k": 4,
+        "inertia": 2193.93,
+        "silhouette": 0.34
+      },
+      {
+        "k": 5,
+        "inertia": 1781.09,
+        "silhouette": 0.3434
+      },
+      {
+        "k": 6,
+        "inertia": 1502.48,
+        "silhouette": 0.344
+      },
+      {
+        "k": 7,
+        "inertia": 1292.83,
+        "silhouette": 0.3638
+      },
+      {
+        "k": 8,
+        "inertia": 1191.42,
+        "silhouette": 0.3355
+      }
+    ],
+    "kmeans_results_path": "outputs\\kmeans_results.csv",
+    "artifacts_path": "outputs\\segmentation_artifacts.joblib"
+  },
+  "profiling": {
+    "profiles": [
+      {
+        "segment_id": 0,
+        "subscriber_count": 593,
+        "mean_tenure_months": 23.58,
+        "mean_hours_watched_per_week": 7.08,
+        "mean_monthly_recharge_inr": 301.33,
+        "churn_count": 133,
+        "churn_rate_pct": 22.43,
+        "segment_name": "Established Budget Viewers",
+        "recommended_action": "Retain with low-friction UPI auto-renew nudges and affordable regional add-ons."
+      },
+      {
+        "segment_id": 1,
+        "subscriber_count": 543,
+        "mean_tenure_months": 34.16,
+        "mean_hours_watched_per_week": 22.24,
+        "mean_monthly_recharge_inr": 559.73,
+        "churn_count": 73,
+        "churn_rate_pct": 13.44,
+        "segment_name": "Regular Entertainment Users",
+        "recommended_action": "Encourage auto-renew adoption and cross-sell sports or HD add-on packs."
+      },
+      {
+        "segment_id": 2,
+        "subscriber_count": 480,
+        "mean_tenure_months": 34.2,
+        "mean_hours_watched_per_week": 33.64,
+        "mean_monthly_recharge_inr": 942.32,
+        "churn_count": 51,
+        "churn_rate_pct": 10.62,
+        "segment_name": "High-Value Premium Subscribers",
+        "recommended_action": "Protect with VIP priority tech support and quarterly loyalty perks."
+      },
+      {
+        "segment_id": 3,
+        "subscriber_count": 784,
+        "mean_tenure_months": 6.32,
+        "mean_hours_watched_per_week": 14.85,
+        "mean_monthly_recharge_inr": 513.51,
+        "churn_count": 257,
+        "churn_rate_pct": 32.78,
+        "segment_name": "New & At-Risk Subscribers",
+        "recommended_action": "Trigger early onboarding check-ins, auto-renew setup calls, and targeted pack trial offers."
+      }
+    ],
+    "at_risk_segment_id": 3,
+    "premium_segment_id": 2,
+    "segments_rows": 2400,
+    "segments_unique_ids": 2400,
+    "manual_assignment": {
+      "original_input": {
+        "tenure_months": 4.0,
+        "hours_watched_per_week": 15.0,
+        "monthly_recharge_inr": 520.0
+      },
+      "scaled_input": [
+        -1.2063,
+        -0.3226,
+        -0.1429
+      ],
+      "distances": [
+        {
+          "segment_id": 3,
+          "segment_name": "New & At-Risk Subscribers",
+          "euclidean_distance": 0.1529
+        },
+        {
+          "segment_id": 0,
+          "segment_name": "Established Budget Viewers",
+          "euclidean_distance": 1.7083
+        },
+        {
+          "segment_id": 1,
+          "segment_name": "Regular Entertainment Users",
+          "euclidean_distance": 2.0937
+        },
+        {
+          "segment_id": 2,
+          "segment_name": "High-Value Premium Subscribers",
+          "euclidean_distance": 3.117
+        }
+      ],
+      "nearest_segment_id": 3,
+      "kmeans_predict_segment_id": 3,
+      "predicted_segment_name": "New & At-Risk Subscribers",
+      "manual_matches_sklearn": true
+    },
+    "profiles_path": "outputs\\segment_profiles.csv",
+    "segments_path": "outputs\\segments.csv"
+  },
+  "collinearity": {
+    "columns": [
+      "hours_watched_per_week",
+      "hd_hours_per_week",
+      "sports_hours_per_week",
+      "channels_watched",
+      "support_calls_90d"
+    ],
+    "threshold": 0.9,
+    "correlation_matrix": {
+      "hours_watched_per_week": {
+        "hours_watched_per_week": 1.0,
+        "hd_hours_per_week": 0.9788,
+        "sports_hours_per_week": 0.9469,
+        "channels_watched": 0.9378,
+        "support_calls_90d": 0.0058
+      },
+      "hd_hours_per_week": {
+        "hours_watched_per_week": 0.9788,
+        "hd_hours_per_week": 1.0,
+        "sports_hours_per_week": 0.9267,
+        "channels_watched": 0.9208,
+        "support_calls_90d": 0.0024
+      },
+      "sports_hours_per_week": {
+        "hours_watched_per_week": 0.9469,
+        "hd_hours_per_week": 0.9267,
+        "sports_hours_per_week": 1.0,
+        "channels_watched": 0.8914,
+        "support_calls_90d": 0.0129
+      },
+      "channels_watched": {
+        "hours_watched_per_week": 0.9378,
+        "hd_hours_per_week": 0.9208,
+        "sports_hours_per_week": 0.8914,
+        "channels_watched": 1.0,
+        "support_calls_90d": 0.0052
+      },
+      "support_calls_90d": {
+        "hours_watched_per_week": 0.0058,
+        "hd_hours_per_week": 0.0024,
+        "sports_hours_per_week": 0.0129,
+        "channels_watched": 0.0052,
+        "support_calls_90d": 1.0
+      }
+    },
+    "high_correlation_pairs": [
+      {
+        "feature_1": "hours_watched_per_week",
+        "feature_2": "hd_hours_per_week",
+        "correlation": 0.9788
+      },
+      {
+        "feature_1": "hours_watched_per_week",
+        "feature_2": "sports_hours_per_week",
+        "correlation": 0.9469
+      },
+      {
+        "feature_1": "hours_watched_per_week",
+        "feature_2": "channels_watched",
+        "correlation": 0.9378
+      },
+      {
+        "feature_1": "hd_hours_per_week",
+        "feature_2": "sports_hours_per_week",
+        "correlation": 0.9267
+      },
+      {
+        "feature_1": "hd_hours_per_week",
+        "feature_2": "channels_watched",
+        "correlation": 0.9208
+      }
+    ],
+    "all_pairs": [
+      {
+        "feature_1": "hours_watched_per_week",
+        "feature_2": "hd_hours_per_week",
+        "correlation": 0.9788
+      },
+      {
+        "feature_1": "hours_watched_per_week",
+        "feature_2": "sports_hours_per_week",
+        "correlation": 0.9469
+      },
+      {
+        "feature_1": "hours_watched_per_week",
+        "feature_2": "channels_watched",
+        "correlation": 0.9378
+      },
+      {
+        "feature_1": "hours_watched_per_week",
+        "feature_2": "support_calls_90d",
+        "correlation": 0.0058
+      },
+      {
+        "feature_1": "hd_hours_per_week",
+        "feature_2": "sports_hours_per_week",
+        "correlation": 0.9267
+      },
+      {
+        "feature_1": "hd_hours_per_week",
+        "feature_2": "channels_watched",
+        "correlation": 0.9208
+      },
+      {
+        "feature_1": "hd_hours_per_week",
+        "feature_2": "support_calls_90d",
+        "correlation": 0.0024
+      },
+      {
+        "feature_1": "sports_hours_per_week",
+        "feature_2": "channels_watched",
+        "correlation": 0.8914
+      },
+      {
+        "feature_1": "sports_hours_per_week",
+        "feature_2": "support_calls_90d",
+        "correlation": 0.0129
+      },
+      {
+        "feature_1": "channels_watched",
+        "feature_2": "support_calls_90d",
+        "correlation": 0.0052
+      }
+    ]
+  },
+  "spend_models": {
+    "eligible_rows": 1886,
+    "train_rows": 1508,
+    "test_rows": 378,
+    "features": [
+      "monthly_recharge_inr",
+      "tenure_months",
+      "hours_watched_per_week",
+      "hd_hours_per_week",
+      "sports_hours_per_week",
+      "channels_watched",
+      "support_calls_90d"
+    ],
+    "target": "next_cycle_recharge_inr",
+    "missing_counts": {
+      "monthly_recharge_inr": 0,
+      "tenure_months": 0,
+      "hours_watched_per_week": 0,
+      "hd_hours_per_week": 0,
+      "sports_hours_per_week": 0,
+      "channels_watched": 0,
+      "support_calls_90d": 0,
+      "next_cycle_recharge_inr": 0
+    },
+    "alpha_grid": [
+      0.001,
+      0.01,
+      0.1,
+      0.5,
+      1,
+      2,
+      3,
+      10,
+      30,
+      100
+    ],
+    "models": {
+      "linear_regression": {
+        "best_alpha": null,
+        "cv_r2": null,
+        "test_r2": 0.992995,
+        "mae": 20.1567,
+        "rmse": 24.7015
+      },
+      "ridge": {
+        "best_alpha": 0.01,
+        "cv_r2": 0.994115,
+        "test_r2": 0.992995,
+        "mae": 20.1564,
+        "rmse": 24.701
+      },
+      "lasso": {
+        "best_alpha": 0.1,
+        "cv_r2": 0.994121,
+        "test_r2": 0.993025,
+        "mae": 20.1135,
+        "rmse": 24.6488
+      }
+    },
+    "lasso_coefficients": [
+      {
+        "feature": "monthly_recharge_inr",
+        "coefficient": 269.599989,
+        "is_zero": false
+      },
+      {
+        "feature": "tenure_months",
+        "coefficient": 0.0,
+        "is_zero": true
+      },
+      {
+        "feature": "hours_watched_per_week",
+        "coefficient": -0.0,
+        "is_zero": true
+      },
+      {
+        "feature": "hd_hours_per_week",
+        "coefficient": 30.980261,
+        "is_zero": false
+      },
+      {
+        "feature": "sports_hours_per_week",
+        "coefficient": 23.867188,
+        "is_zero": false
+      },
+      {
+        "feature": "channels_watched",
+        "coefficient": 0.0,
+        "is_zero": true
+      },
+      {
+        "feature": "support_calls_90d",
+        "coefficient": -0.930926,
+        "is_zero": false
+      }
+    ],
+    "lasso_zero_features": [
+      "tenure_months",
+      "hours_watched_per_week",
+      "channels_watched"
+    ],
+    "ridge_model_path": "outputs\\ridge_spend_model.joblib"
+  },
+  "stability_experiment": {
+    "target_feature": "hours_watched_per_week",
+    "subsample_fraction": 0.8,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ddof": 0,
+    "linear_regression": {
+      "coefficients": [
+        -5.7315,
+        -1.7122,
+        -4.8386,
+        -7.7364,
+        -4.7335
+      ],
+      "population_std": 1.9451
+    },
+    "ridge_alpha_30": {
+      "coefficients": [
+        13.2598,
+        15.5537,
+        13.5812,
+        13.0237,
+        13.7861
+      ],
+      "population_std": 0.8955
+    }
+  },
+  "revenue_at_risk": {
+    "scored_test_subscribers": 480,
+    "raw_prediction_min_inr": 200.89,
+    "raw_prediction_negative_count": 0,
+    "top_n": 15,
+    "top_15_revenue_at_risk_sum_inr": 8716.53,
+    "top_15_actual_churners": 12,
+    "top_15_actual_churn_rate_pct": 80.0,
+    "top_15_records": [
+      {
+        "subscriber_id": "TP00798",
+        "churn_probability": 0.817617,
+        "predicted_next_recharge_inr": 973.55,
+        "revenue_at_risk_inr": 795.99,
+        "segment_name": "High-Value Premium Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP02346",
+        "churn_probability": 0.727023,
+        "predicted_next_recharge_inr": 1012.06,
+        "revenue_at_risk_inr": 735.79,
+        "segment_name": "High-Value Premium Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP02228",
+        "churn_probability": 0.582773,
+        "predicted_next_recharge_inr": 1194.1,
+        "revenue_at_risk_inr": 695.89,
+        "segment_name": "High-Value Premium Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00923",
+        "churn_probability": 0.531902,
+        "predicted_next_recharge_inr": 1298.76,
+        "revenue_at_risk_inr": 690.81,
+        "segment_name": "High-Value Premium Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00986",
+        "churn_probability": 0.704551,
+        "predicted_next_recharge_inr": 908.66,
+        "revenue_at_risk_inr": 640.2,
+        "segment_name": "New & At-Risk Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00453",
+        "churn_probability": 0.575806,
+        "predicted_next_recharge_inr": 1037.07,
+        "revenue_at_risk_inr": 597.15,
+        "segment_name": "New & At-Risk Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00061",
+        "churn_probability": 0.688686,
+        "predicted_next_recharge_inr": 866.39,
+        "revenue_at_risk_inr": 596.67,
+        "segment_name": "New & At-Risk Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP01620",
+        "churn_probability": 0.653276,
+        "predicted_next_recharge_inr": 893.39,
+        "revenue_at_risk_inr": 583.63,
+        "segment_name": "New & At-Risk Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00188",
+        "churn_probability": 0.657227,
+        "predicted_next_recharge_inr": 784.09,
+        "revenue_at_risk_inr": 515.33,
+        "segment_name": "Regular Entertainment Users",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP02317",
+        "churn_probability": 0.442878,
+        "predicted_next_recharge_inr": 1116.04,
+        "revenue_at_risk_inr": 494.27,
+        "segment_name": "High-Value Premium Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP01548",
+        "churn_probability": 0.366243,
+        "predicted_next_recharge_inr": 1320.75,
+        "revenue_at_risk_inr": 483.72,
+        "segment_name": "High-Value Premium Subscribers",
+        "churned": 0
+      },
+      {
+        "subscriber_id": "TP01015",
+        "churn_probability": 0.402137,
+        "predicted_next_recharge_inr": 1195.13,
+        "revenue_at_risk_inr": 480.61,
+        "segment_name": "High-Value Premium Subscribers",
+        "churned": 0
+      },
+      {
+        "subscriber_id": "TP00834",
+        "churn_probability": 0.65129,
+        "predicted_next_recharge_inr": 726.82,
+        "revenue_at_risk_inr": 473.37,
+        "segment_name": "New & At-Risk Subscribers",
+        "churned": 1
+      },
+      {
+        "subscriber_id": "TP00447",
+        "churn_probability": 0.443485,
+        "predicted_next_recharge_inr": 1059.25,
+        "revenue_at_risk_inr": 469.76,
+        "segment_name": "New & At-Risk Subscribers",
+        "churned": 0
+      },
+      {
+        "subscriber_id": "TP02113",
+        "churn_probability": 0.745417,
+        "predicted_next_recharge_inr": 621.59,
+        "revenue_at_risk_inr": 463.34,
+        "segment_name": "Regular Entertainment Users",
+        "churned": 1
+      }
+    ],
+    "output_path": "outputs\\retention_priority.csv"
+  }
+}

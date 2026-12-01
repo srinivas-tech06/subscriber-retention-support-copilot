@@ -1,0 +1,103 @@
+{
+  "eligible_rows": 1886,
+  "train_rows": 1508,
+  "test_rows": 378,
+  "features": [
+    "monthly_recharge_inr",
+    "tenure_months",
+    "hours_watched_per_week",
+    "hd_hours_per_week",
+    "sports_hours_per_week",
+    "channels_watched",
+    "support_calls_90d"
+  ],
+  "target": "next_cycle_recharge_inr",
+  "missing_counts": {
+    "monthly_recharge_inr": 0,
+    "tenure_months": 0,
+    "hours_watched_per_week": 0,
+    "hd_hours_per_week": 0,
+    "sports_hours_per_week": 0,
+    "channels_watched": 0,
+    "support_calls_90d": 0,
+    "next_cycle_recharge_inr": 0
+  },
+  "alpha_grid": [
+    0.001,
+    0.01,
+    0.1,
+    0.5,
+    1,
+    2,
+    3,
+    10,
+    30,
+    100
+  ],
+  "models": {
+    "linear_regression": {
+      "best_alpha": null,
+      "cv_r2": null,
+      "test_r2": 0.992995,
+      "mae": 20.1567,
+      "rmse": 24.7015
+    },
+    "ridge": {
+      "best_alpha": 0.01,
+      "cv_r2": 0.994115,
+      "test_r2": 0.992995,
+      "mae": 20.1564,
+      "rmse": 24.701
+    },
+    "lasso": {
+      "best_alpha": 0.1,
+      "cv_r2": 0.994121,
+      "test_r2": 0.993025,
+      "mae": 20.1135,
+      "rmse": 24.6488
+    }
+  },
+  "lasso_coefficients": [
+    {
+      "feature": "monthly_recharge_inr",
+      "coefficient": 269.599989,
+      "is_zero": false
+    },
+    {
+      "feature": "tenure_months",
+      "coefficient": 0.0,
+      "is_zero": true
+    },
+    {
+      "feature": "hours_watched_per_week",
+      "coefficient": -0.0,
+      "is_zero": true
+    },
+    {
+      "feature": "hd_hours_per_week",
+      "coefficient": 30.980261,
+      "is_zero": false
+    },
+    {
+      "feature": "sports_hours_per_week",
+      "coefficient": 23.867188,
+      "is_zero": false
+    },
+    {
+      "feature": "channels_watched",
+      "coefficient": 0.0,
+      "is_zero": true
+    },
+    {
+      "feature": "support_calls_90d",
+      "coefficient": -0.930926,
+      "is_zero": false
+    }
+  ],
+  "lasso_zero_features": [
+    "tenure_months",
+    "hours_watched_per_week",
+    "channels_watched"
+  ],
+  "ridge_model_path": "outputs\\ridge_spend_model.joblib"
+}

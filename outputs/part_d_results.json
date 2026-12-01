@@ -1,0 +1,611 @@
+{
+  "task1_llm_client": {
+    "demo_a_401_status": 401,
+    "demo_a_404_status": 404,
+    "demo_b_max_tokens_3": {
+      "text": "I am",
+      "finish_reason": "length"
+    },
+    "demo_c_stateless_vs_history": {
+      "without_history": "I do not know your name.",
+      "with_history": "Your name is Asha."
+    },
+    "demo_d_30_calls_retry": {
+      "successful_responses": 30,
+      "recovered_rate_limits": 3,
+      "total_post_calls": 33
+    }
+  },
+  "task2_classification": {
+    "total_raw_tickets": 150,
+    "readable_tickets": 146,
+    "metrics_by_mode": {
+      "weak": {
+        "total_tickets": 146,
+        "valid_label_count": 0,
+        "correct_count": 0,
+        "accuracy_pct": 0.0,
+        "recovered_rate_limits": 18,
+        "total_api_calls": 164
+      },
+      "zero_shot": {
+        "total_tickets": 146,
+        "valid_label_count": 146,
+        "correct_count": 123,
+        "accuracy_pct": 84.25,
+        "recovered_rate_limits": 18,
+        "total_api_calls": 164
+      },
+      "few_shot": {
+        "total_tickets": 146,
+        "valid_label_count": 146,
+        "correct_count": 142,
+        "accuracy_pct": 97.26,
+        "recovered_rate_limits": 18,
+        "total_api_calls": 164
+      }
+    },
+    "few_shot_errors": [
+      {
+        "ticket_id": "T0041",
+        "text": "Subscriber ID TP01253. My last recharge went through fine, now I want to move to the Premium plan.",
+        "true_category": "plan_change",
+        "few_shot_pred": "billing"
+      },
+      {
+        "ticket_id": "T0094",
+        "text": "I want to cancel my subscription because the picture keeps freezing.",
+        "true_category": "cancellation",
+        "few_shot_pred": "signal"
+      },
+      {
+        "ticket_id": "T0110",
+        "text": "Subscriber ID TP00447. I do not want to cancel, but there is no signal since last night.",
+        "true_category": "signal",
+        "few_shot_pred": "cancellation"
+      },
+      {
+        "ticket_id": "T0136",
+        "text": "Subscriber ID TP02248. I do not want to cancel, but there is no signal since last night. Please help.",
+        "true_category": "signal",
+        "few_shot_pred": "cancellation"
+      }
+    ],
+    "output_path": "outputs\\ticket_classification.csv"
+  },
+  "task3_extraction": {
+    "pydantic_demo": {
+      "coerced_urgency_value": 3,
+      "coerced_urgency_type": "int",
+      "urgency_9_errors": [
+        {
+          "loc": [
+            "urgency"
+          ],
+          "type": "less_than_equal",
+          "msg": "Input should be less than or equal to 5"
+        }
+      ],
+      "category_refund_errors": [
+        {
+          "loc": [
+            "category"
+          ],
+          "type": "literal_error",
+          "msg": "Input should be 'billing', 'signal', 'plan_change', 'cancellation' or 'other'"
+        }
+      ]
+    },
+    "total_tickets": 150,
+    "outcome_counts": {
+      "valid_first_attempt": 118,
+      "valid_after_retry": 28,
+      "manual_review": 4
+    },
+    "first_attempt_failures_total": 32,
+    "first_attempt_failure_breakdown": {
+      "non_json_chatty_prose": 12,
+      "schema_invalid_urgency": 6,
+      "schema_invalid_category": 10,
+      "non_json_unreadable_refusal": 4
+    },
+    "recovered_rate_limits": 23,
+    "total_api_calls": 209,
+    "valid_records_count": 146,
+    "wants_refund_true_count": 31,
+    "null_subscriber_id_count": 75,
+    "output_path": "outputs\\ticket_extractions.jsonl"
+  },
+  "task4_policy_rag": {
+    "embedding_backend": "ONNXMiniLM_L6_V2",
+    "chunk_400_60": {
+      "total_chunks": 13,
+      "chunk_counts_by_file": {
+        "cancellation_policy.txt": 2,
+        "plan_change_policy.txt": 3,
+        "recharge_and_refund_policy.txt": 3,
+        "retention_offers_policy.txt": 3,
+        "technical_support_policy.txt": 2
+      },
+      "answerable_count": 12,
+      "top3_file_hits": 12,
+      "top1_file_hits": 12,
+      "answerable_sim_min": 0.334,
+      "answerable_sim_max": 0.6366,
+      "answerable_sim_mean": 0.5135,
+      "unanswerable_sims": [
+        {
+          "question": "Who won the cricket world cup final?",
+          "top1_similarity": 0.0694,
+          "top1_source": "recharge_and_refund_policy.txt"
+        },
+        {
+          "question": "Give me a recipe for paneer butter masala.",
+          "top1_similarity": -0.0466,
+          "top1_source": "plan_change_policy.txt"
+        },
+        {
+          "question": "Does the company offer a student discount?",
+          "top1_similarity": 0.2954,
+          "top1_source": "retention_offers_policy.txt"
+        },
+        {
+          "question": "Is international roaming available on the mobile app?",
+          "top1_similarity": 0.3037,
+          "top1_source": "plan_change_policy.txt"
+        }
+      ],
+      "keyword_baseline_top1_hits": 9,
+      "calibrated_threshold": 0.3189,
+      "threshold_margin": 0.0303,
+      "grounded_fact_hits": 12,
+      "unanswerable_fallback_hits": 4,
+      "ungrounded_unique_answers": [
+        "As of my last update, this is usually processed within 3 working days and the fee is typically INR 500."
+      ]
+    },
+    "chunk_200_30_ablation": {
+      "total_chunks": 25,
+      "chunk_counts_by_file": {
+        "cancellation_policy.txt": 4,
+        "plan_change_policy.txt": 5,
+        "recharge_and_refund_policy.txt": 6,
+        "retention_offers_policy.txt": 5,
+        "technical_support_policy.txt": 5
+      },
+      "top3_fact_hits": 11,
+      "grounded_fact_hits": 8
+    },
+    "output_path": "outputs\\rag_eval.csv"
+  },
+  "task5_retention_briefs": {
+    "total_priority_subscribers": 15,
+    "valid_briefs_count": 15,
+    "risk_band_counts": {
+      "High": 14,
+      "Medium": 1
+    },
+    "recommended_action_counts": {
+      "Offer an auto-renew setup call and a 7 day grace extension.": 4,
+      "Offer a loyalty discount of 15 percent on the next three recharges.": 4,
+      "Offer a free add-on pack for 2 months.": 6,
+      "No retention offer applies; keep monitoring the account.": 1
+    },
+    "rule_counts": {
+      "setup_call_and_grace": 4,
+      "loyalty_discount_15pct": 4,
+      "free_addon_2m": 6,
+      "no_offer": 1
+    },
+    "recovered_rate_limits": 1,
+    "total_api_calls": 16,
+    "output_path": "outputs\\retention_briefs.jsonl",
+    "briefs": [
+      {
+        "subscriber_id": "TP00798",
+        "facts": {
+          "subscriber_id": "TP00798",
+          "risk_band": "High",
+          "tenure_months": 13,
+          "failed_recharges_6m": 3,
+          "segment": "High-Value Premium Subscribers",
+          "churn_probability": 0.817617,
+          "rescored_churn_probability": 0.817617
+        },
+        "risk_band": "High",
+        "segment": "High-Value Premium Subscribers",
+        "rule_key": "setup_call_and_grace",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00798",
+          "risk_band": "High",
+          "recommended_action": "Offer an auto-renew setup call and a 7 day grace extension.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP02346",
+        "facts": {
+          "subscriber_id": "TP02346",
+          "risk_band": "High",
+          "tenure_months": 52,
+          "failed_recharges_6m": 4,
+          "segment": "High-Value Premium Subscribers",
+          "churn_probability": 0.727023,
+          "rescored_churn_probability": 0.727023
+        },
+        "risk_band": "High",
+        "segment": "High-Value Premium Subscribers",
+        "rule_key": "setup_call_and_grace",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP02346",
+          "risk_band": "High",
+          "recommended_action": "Offer an auto-renew setup call and a 7 day grace extension.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP02228",
+        "facts": {
+          "subscriber_id": "TP02228",
+          "risk_band": "High",
+          "tenure_months": 22,
+          "failed_recharges_6m": 1,
+          "segment": "High-Value Premium Subscribers",
+          "churn_probability": 0.582773,
+          "rescored_churn_probability": 0.582773
+        },
+        "risk_band": "High",
+        "segment": "High-Value Premium Subscribers",
+        "rule_key": "loyalty_discount_15pct",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP02228",
+          "risk_band": "High",
+          "recommended_action": "Offer a loyalty discount of 15 percent on the next three recharges.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP00923",
+        "facts": {
+          "subscriber_id": "TP00923",
+          "risk_band": "High",
+          "tenure_months": 46,
+          "failed_recharges_6m": 1,
+          "segment": "High-Value Premium Subscribers",
+          "churn_probability": 0.531902,
+          "rescored_churn_probability": 0.531902
+        },
+        "risk_band": "High",
+        "segment": "High-Value Premium Subscribers",
+        "rule_key": "loyalty_discount_15pct",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00923",
+          "risk_band": "High",
+          "recommended_action": "Offer a loyalty discount of 15 percent on the next three recharges.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP00986",
+        "facts": {
+          "subscriber_id": "TP00986",
+          "risk_band": "High",
+          "tenure_months": 0,
+          "failed_recharges_6m": 0,
+          "segment": "New & At-Risk Subscribers",
+          "churn_probability": 0.704551,
+          "rescored_churn_probability": 0.704551
+        },
+        "risk_band": "High",
+        "segment": "New & At-Risk Subscribers",
+        "rule_key": "free_addon_2m",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00986",
+          "risk_band": "High",
+          "recommended_action": "Offer a free add-on pack for 2 months.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP00453",
+        "facts": {
+          "subscriber_id": "TP00453",
+          "risk_band": "High",
+          "tenure_months": 6,
+          "failed_recharges_6m": 1,
+          "segment": "New & At-Risk Subscribers",
+          "churn_probability": 0.575806,
+          "rescored_churn_probability": 0.575806
+        },
+        "risk_band": "High",
+        "segment": "New & At-Risk Subscribers",
+        "rule_key": "free_addon_2m",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00453",
+          "risk_band": "High",
+          "recommended_action": "Offer a free add-on pack for 2 months.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP00061",
+        "facts": {
+          "subscriber_id": "TP00061",
+          "risk_band": "High",
+          "tenure_months": 0,
+          "failed_recharges_6m": 0,
+          "segment": "New & At-Risk Subscribers",
+          "churn_probability": 0.688686,
+          "rescored_churn_probability": 0.688686
+        },
+        "risk_band": "High",
+        "segment": "New & At-Risk Subscribers",
+        "rule_key": "free_addon_2m",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00061",
+          "risk_band": "High",
+          "recommended_action": "Offer a free add-on pack for 2 months.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP01620",
+        "facts": {
+          "subscriber_id": "TP01620",
+          "risk_band": "High",
+          "tenure_months": 5,
+          "failed_recharges_6m": 1,
+          "segment": "New & At-Risk Subscribers",
+          "churn_probability": 0.653276,
+          "rescored_churn_probability": 0.653276
+        },
+        "risk_band": "High",
+        "segment": "New & At-Risk Subscribers",
+        "rule_key": "free_addon_2m",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP01620",
+          "risk_band": "High",
+          "recommended_action": "Offer a free add-on pack for 2 months.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP00188",
+        "facts": {
+          "subscriber_id": "TP00188",
+          "risk_band": "High",
+          "tenure_months": 38,
+          "failed_recharges_6m": 3,
+          "segment": "Regular Entertainment Users",
+          "churn_probability": 0.657227,
+          "rescored_churn_probability": 0.657227
+        },
+        "risk_band": "High",
+        "segment": "Regular Entertainment Users",
+        "rule_key": "setup_call_and_grace",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00188",
+          "risk_band": "High",
+          "recommended_action": "Offer an auto-renew setup call and a 7 day grace extension.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP02317",
+        "facts": {
+          "subscriber_id": "TP02317",
+          "risk_band": "High",
+          "tenure_months": 34,
+          "failed_recharges_6m": 2,
+          "segment": "High-Value Premium Subscribers",
+          "churn_probability": 0.442878,
+          "rescored_churn_probability": 0.442878
+        },
+        "risk_band": "High",
+        "segment": "High-Value Premium Subscribers",
+        "rule_key": "loyalty_discount_15pct",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP02317",
+          "risk_band": "High",
+          "recommended_action": "Offer a loyalty discount of 15 percent on the next three recharges.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP01548",
+        "facts": {
+          "subscriber_id": "TP01548",
+          "risk_band": "Medium",
+          "tenure_months": 34,
+          "failed_recharges_6m": 2,
+          "segment": "High-Value Premium Subscribers",
+          "churn_probability": 0.366243,
+          "rescored_churn_probability": 0.366243
+        },
+        "risk_band": "Medium",
+        "segment": "High-Value Premium Subscribers",
+        "rule_key": "no_offer",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP01548",
+          "risk_band": "Medium",
+          "recommended_action": "No retention offer applies; keep monitoring the account.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP01015",
+        "facts": {
+          "subscriber_id": "TP01015",
+          "risk_band": "High",
+          "tenure_months": 16,
+          "failed_recharges_6m": 2,
+          "segment": "High-Value Premium Subscribers",
+          "churn_probability": 0.402137,
+          "rescored_churn_probability": 0.402137
+        },
+        "risk_band": "High",
+        "segment": "High-Value Premium Subscribers",
+        "rule_key": "loyalty_discount_15pct",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP01015",
+          "risk_band": "High",
+          "recommended_action": "Offer a loyalty discount of 15 percent on the next three recharges.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP00834",
+        "facts": {
+          "subscriber_id": "TP00834",
+          "risk_band": "High",
+          "tenure_months": 10,
+          "failed_recharges_6m": 2,
+          "segment": "New & At-Risk Subscribers",
+          "churn_probability": 0.65129,
+          "rescored_churn_probability": 0.65129
+        },
+        "risk_band": "High",
+        "segment": "New & At-Risk Subscribers",
+        "rule_key": "free_addon_2m",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00834",
+          "risk_band": "High",
+          "recommended_action": "Offer a free add-on pack for 2 months.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP00447",
+        "facts": {
+          "subscriber_id": "TP00447",
+          "risk_band": "High",
+          "tenure_months": 1,
+          "failed_recharges_6m": 0,
+          "segment": "New & At-Risk Subscribers",
+          "churn_probability": 0.443485,
+          "rescored_churn_probability": 0.443485
+        },
+        "risk_band": "High",
+        "segment": "New & At-Risk Subscribers",
+        "rule_key": "free_addon_2m",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP00447",
+          "risk_band": "High",
+          "recommended_action": "Offer a free add-on pack for 2 months.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      },
+      {
+        "subscriber_id": "TP02113",
+        "facts": {
+          "subscriber_id": "TP02113",
+          "risk_band": "High",
+          "tenure_months": 50,
+          "failed_recharges_6m": 3,
+          "segment": "Regular Entertainment Users",
+          "churn_probability": 0.745417,
+          "rescored_churn_probability": 0.745417
+        },
+        "risk_band": "High",
+        "segment": "Regular Entertainment Users",
+        "rule_key": "setup_call_and_grace",
+        "attempts": 1,
+        "retrieved_sources": [
+          "retention_offers_policy.txt",
+          "retention_offers_policy.txt",
+          "cancellation_policy.txt"
+        ],
+        "brief": {
+          "subscriber_id": "TP02113",
+          "risk_band": "High",
+          "recommended_action": "Offer an auto-renew setup call and a 7 day grace extension.",
+          "policy_source": "retention_offers_policy.txt"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,881 @@
+{
+  "feature_engineering": {
+    "total_rows": 2400,
+    "churned_count": 514,
+    "non_churned_count": 1886,
+    "churn_rate_pct": 21.42,
+    "numeric_features": [
+      "tenure_months",
+      "age",
+      "add_on_count",
+      "monthly_recharge_inr",
+      "hours_watched_per_week",
+      "hd_hours_per_week",
+      "sports_hours_per_week",
+      "channels_watched",
+      "support_calls_90d",
+      "n_success_6m",
+      "n_failed_6m",
+      "recency_days"
+    ],
+    "categorical_features": [
+      "city",
+      "plan_id",
+      "payment_mode",
+      "auto_renew"
+    ],
+    "excluded_leakage_columns": [
+      "closure_request_logged",
+      "next_cycle_recharge_inr"
+    ],
+    "missing_recency_days": 76,
+    "missing_age": 104,
+    "missing_payment_mode": 114,
+    "cutoff_date": "2026-03-31",
+    "window_start": "2025-10-01",
+    "output_path": "data\\clean\\churn_features.csv"
+  },
+  "split": {
+    "random_state": 42,
+    "train": {
+      "rows": 1440,
+      "churners": 308
+    },
+    "val": {
+      "rows": 480,
+      "churners": 103
+    },
+    "test": {
+      "rows": 480,
+      "churners": 103
+    }
+  },
+  "leakage_experiment": {
+    "leakage_columns": [
+      "closure_request_logged",
+      "next_cycle_recharge_inr"
+    ],
+    "with_leakage": {
+      "accuracy": 0.9833,
+      "churn_f1": 0.9612
+    },
+    "without_leakage": {
+      "accuracy": 0.8229,
+      "churn_f1": 0.5143
+    }
+  },
+  "preprocessing": {
+    "transformed_feature_count": 31,
+    "transformed_feature_names": [
+      "num__tenure_months",
+      "num__age",
+      "num__add_on_count",
+      "num__monthly_recharge_inr",
+      "num__hours_watched_per_week",
+      "num__hd_hours_per_week",
+      "num__sports_hours_per_week",
+      "num__channels_watched",
+      "num__support_calls_90d",
+      "num__n_success_6m",
+      "num__n_failed_6m",
+      "num__recency_days",
+      "cat__city_Bengaluru",
+      "cat__city_Chennai",
+      "cat__city_Delhi",
+      "cat__city_Hyderabad",
+      "cat__city_Kolkata",
+      "cat__city_Mumbai",
+      "cat__city_Pune",
+      "cat__plan_id_P01",
+      "cat__plan_id_P02",
+      "cat__plan_id_P03",
+      "cat__plan_id_P04",
+      "cat__plan_id_P05",
+      "cat__plan_id_P06",
+      "cat__payment_mode_Card",
+      "cat__payment_mode_Cash",
+      "cat__payment_mode_NetBanking",
+      "cat__payment_mode_UPI",
+      "cat__auto_renew_No",
+      "cat__auto_renew_Yes"
+    ],
+    "median_age_train": 38.0,
+    "tenure_mean_train": 22.6528,
+    "tenure_mean_full": 22.46,
+    "nan_count_train": 0,
+    "nan_count_val": 0,
+    "nan_count_test": 0
+  },
+  "baselines_and_overfitting": {
+    "majority_baseline": {
+      "accuracy": 0.7854,
+      "churn_f1": 0.0
+    },
+    "logistic_regression": {
+      "accuracy": 0.8333,
+      "precision": 0.6456,
+      "recall": 0.4951,
+      "f1": 0.5604
+    },
+    "unrestricted": {
+      "decision_tree": {
+        "train_accuracy": 1.0,
+        "val_f1": 0.4595
+      },
+      "random_forest": {
+        "train_accuracy": 1.0,
+        "val_f1": 0.5143
+      }
+    },
+    "depth_sweep": [
+      {
+        "max_depth": 1,
+        "train_accuracy": 0.8146,
+        "val_f1": 0.4339
+      },
+      {
+        "max_depth": 2,
+        "train_accuracy": 0.8319,
+        "val_f1": 0.4129
+      },
+      {
+        "max_depth": 3,
+        "train_accuracy": 0.8389,
+        "val_f1": 0.4076
+      },
+      {
+        "max_depth": 4,
+        "train_accuracy": 0.8438,
+        "val_f1": 0.4217
+      },
+      {
+        "max_depth": 5,
+        "train_accuracy": 0.8625,
+        "val_f1": 0.5288
+      },
+      {
+        "max_depth": 6,
+        "train_accuracy": 0.8826,
+        "val_f1": 0.5446
+      },
+      {
+        "max_depth": 7,
+        "train_accuracy": 0.9076,
+        "val_f1": 0.488
+      },
+      {
+        "max_depth": 8,
+        "train_accuracy": 0.9243,
+        "val_f1": 0.4893
+      },
+      {
+        "max_depth": 9,
+        "train_accuracy": 0.9437,
+        "val_f1": 0.4679
+      },
+      {
+        "max_depth": 10,
+        "train_accuracy": 0.9569,
+        "val_f1": 0.4404
+      }
+    ]
+  },
+  "tuning": {
+    "cv_splits": 5,
+    "logistic_regression": {
+      "n_candidates": 5,
+      "n_splits": 5,
+      "total_fits": 25,
+      "best_params": {
+        "classifier__C": 100
+      },
+      "best_mean_f1": 0.5073,
+      "best_std_f1": 0.0352,
+      "candidates": [
+        {
+          "params": {
+            "classifier__C": 0.01
+          },
+          "mean_test_f1": 0.4149,
+          "std_test_f1": 0.0324,
+          "rank": 5
+        },
+        {
+          "params": {
+            "classifier__C": 0.1
+          },
+          "mean_test_f1": 0.4996,
+          "std_test_f1": 0.0414,
+          "rank": 4
+        },
+        {
+          "params": {
+            "classifier__C": 1
+          },
+          "mean_test_f1": 0.5031,
+          "std_test_f1": 0.0286,
+          "rank": 3
+        },
+        {
+          "params": {
+            "classifier__C": 10
+          },
+          "mean_test_f1": 0.5047,
+          "std_test_f1": 0.0316,
+          "rank": 2
+        },
+        {
+          "params": {
+            "classifier__C": 100
+          },
+          "mean_test_f1": 0.5073,
+          "std_test_f1": 0.0352,
+          "rank": 1
+        }
+      ]
+    },
+    "random_forest": {
+      "n_candidates": 45,
+      "n_splits": 5,
+      "total_fits": 225,
+      "best_params": {
+        "classifier__max_depth": 8,
+        "classifier__max_features": 5,
+        "classifier__n_estimators": 100
+      },
+      "best_mean_f1": 0.4385,
+      "best_std_f1": 0.0614,
+      "candidates": [
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.0193,
+          "std_test_f1": 0.0157,
+          "rank": 44
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.0254,
+          "std_test_f1": 0.0238,
+          "rank": 43
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.0192,
+          "std_test_f1": 0.0156,
+          "rank": 45
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.1424,
+          "std_test_f1": 0.0116,
+          "rank": 37
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.1201,
+          "std_test_f1": 0.0249,
+          "rank": 41
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.1198,
+          "std_test_f1": 0.0408,
+          "rank": 42
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.1953,
+          "std_test_f1": 0.0404,
+          "rank": 34
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.175,
+          "std_test_f1": 0.0346,
+          "rank": 36
+        },
+        {
+          "params": {
+            "classifier__max_depth": 3,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.1752,
+          "std_test_f1": 0.0302,
+          "rank": 35
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.126,
+          "std_test_f1": 0.0331,
+          "rank": 40
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.137,
+          "std_test_f1": 0.0218,
+          "rank": 38
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.1316,
+          "std_test_f1": 0.0225,
+          "rank": 39
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.2774,
+          "std_test_f1": 0.0345,
+          "rank": 28
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.2737,
+          "std_test_f1": 0.0317,
+          "rank": 29
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.2504,
+          "std_test_f1": 0.0274,
+          "rank": 30
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.2959,
+          "std_test_f1": 0.0643,
+          "rank": 25
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.2952,
+          "std_test_f1": 0.0499,
+          "rank": 26
+        },
+        {
+          "params": {
+            "classifier__max_depth": 4,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.2876,
+          "std_test_f1": 0.037,
+          "rank": 27
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.2381,
+          "std_test_f1": 0.0207,
+          "rank": 31
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.2097,
+          "std_test_f1": 0.0305,
+          "rank": 32
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.2055,
+          "std_test_f1": 0.0262,
+          "rank": 33
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.3573,
+          "std_test_f1": 0.0556,
+          "rank": 17
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.3201,
+          "std_test_f1": 0.0286,
+          "rank": 22
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.3258,
+          "std_test_f1": 0.0236,
+          "rank": 21
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.3683,
+          "std_test_f1": 0.0332,
+          "rank": 14
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.3761,
+          "std_test_f1": 0.0371,
+          "rank": 11
+        },
+        {
+          "params": {
+            "classifier__max_depth": 5,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.3798,
+          "std_test_f1": 0.0369,
+          "rank": 8
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.3407,
+          "std_test_f1": 0.0287,
+          "rank": 20
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.3148,
+          "std_test_f1": 0.0196,
+          "rank": 23
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.3037,
+          "std_test_f1": 0.0326,
+          "rank": 24
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.3704,
+          "std_test_f1": 0.0274,
+          "rank": 13
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.3647,
+          "std_test_f1": 0.0303,
+          "rank": 15
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.3708,
+          "std_test_f1": 0.0412,
+          "rank": 12
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.3943,
+          "std_test_f1": 0.0563,
+          "rank": 7
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.379,
+          "std_test_f1": 0.0393,
+          "rank": 9
+        },
+        {
+          "params": {
+            "classifier__max_depth": 6,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.3766,
+          "std_test_f1": 0.0394,
+          "rank": 10
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.343,
+          "std_test_f1": 0.0436,
+          "rank": 19
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.3606,
+          "std_test_f1": 0.0396,
+          "rank": 16
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 3,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.3517,
+          "std_test_f1": 0.034,
+          "rank": 18
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.4194,
+          "std_test_f1": 0.0227,
+          "rank": 5
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.4139,
+          "std_test_f1": 0.0496,
+          "rank": 6
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 4,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.4211,
+          "std_test_f1": 0.0476,
+          "rank": 3
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 50
+          },
+          "mean_test_f1": 0.4253,
+          "std_test_f1": 0.0645,
+          "rank": 2
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 100
+          },
+          "mean_test_f1": 0.4385,
+          "std_test_f1": 0.0614,
+          "rank": 1
+        },
+        {
+          "params": {
+            "classifier__max_depth": 8,
+            "classifier__max_features": 5,
+            "classifier__n_estimators": 150
+          },
+          "mean_test_f1": 0.42,
+          "std_test_f1": 0.0551,
+          "rank": 4
+        }
+      ]
+    }
+  },
+  "threshold_optimization": {
+    "fn_cost_inr": 1200,
+    "fp_cost_inr": 300,
+    "thresholds_tested": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ],
+    "tie_breaking_rule": "Minimum total_cost_inr; ties broken by lowest threshold (higher recall).",
+    "best_by_model": {
+      "random_forest": {
+        "threshold": 0.3,
+        "tn": 308,
+        "fp": 69,
+        "fn": 27,
+        "tp": 76,
+        "precision": 0.5241,
+        "recall": 0.7379,
+        "f1": 0.6129,
+        "total_cost_inr": 53100,
+        "model": "random_forest"
+      },
+      "logistic_regression": {
+        "threshold": 0.2,
+        "tn": 265,
+        "fp": 112,
+        "fn": 19,
+        "tp": 84,
+        "precision": 0.4286,
+        "recall": 0.8155,
+        "f1": 0.5619,
+        "total_cost_inr": 56400,
+        "model": "logistic_regression"
+      }
+    },
+    "selected_model": "random_forest",
+    "selected_threshold": 0.3,
+    "selected_validation_cost_inr": 53100,
+    "curves_output_path": "outputs\\validation_threshold_curves.csv"
+  },
+  "test_evaluation": {
+    "test_churners": 103,
+    "test_non_churners": 377,
+    "reference_policies": {
+      "no_action_cost_inr": 123600,
+      "offer_everyone_cost_inr": 113100
+    },
+    "models": {
+      "random_forest": {
+        "threshold": 0.3,
+        "tn": 310,
+        "fp": 67,
+        "fn": 29,
+        "tp": 74,
+        "precision": 0.5248,
+        "recall": 0.7184,
+        "f1": 0.6066,
+        "total_cost_inr": 54900
+      },
+      "logistic_regression": {
+        "threshold": 0.2,
+        "tn": 275,
+        "fp": 102,
+        "fn": 17,
+        "tp": 86,
+        "precision": 0.4574,
+        "recall": 0.835,
+        "f1": 0.5911,
+        "total_cost_inr": 51000
+      }
+    },
+    "selected_model": "random_forest",
+    "acceptance_checks": {
+      "cost_limit_inr": 74160,
+      "cost_passed": true,
+      "recall_passed": true,
+      "f1_passed": true,
+      "all_passed": true
+    }
+  },
+  "explainability": {
+    "random_forest_top_importances": [
+      {
+        "feature": "num__support_calls_90d",
+        "importance": 0.1961
+      },
+      {
+        "feature": "num__recency_days",
+        "importance": 0.0906
+      },
+      {
+        "feature": "num__tenure_months",
+        "importance": 0.0818
+      },
+      {
+        "feature": "num__n_success_6m",
+        "importance": 0.0786
+      },
+      {
+        "feature": "num__hd_hours_per_week",
+        "importance": 0.0668
+      }
+    ],
+    "logistic_regression_key_coefficients": {
+      "support_calls_90d": 1.0747,
+      "tenure_months": -0.5112,
+      "n_failed_6m": 0.2111,
+      "recency_days": 0.2727,
+      "hours_watched_per_week": -0.0431
+    },
+    "logistic_regression_top_by_abs_coef": [
+      {
+        "feature": "cat__auto_renew_Yes",
+        "coefficient": -1.3237
+      },
+      {
+        "feature": "num__support_calls_90d",
+        "coefficient": 1.0747
+      },
+      {
+        "feature": "cat__city_Kolkata",
+        "coefficient": -0.5677
+      },
+      {
+        "feature": "cat__payment_mode_NetBanking",
+        "coefficient": -0.5278
+      },
+      {
+        "feature": "num__tenure_months",
+        "coefficient": -0.5112
+      },
+      {
+        "feature": "cat__payment_mode_UPI",
+        "coefficient": -0.35
+      },
+      {
+        "feature": "cat__plan_id_P06",
+        "coefficient": -0.3008
+      },
+      {
+        "feature": "cat__city_Mumbai",
+        "coefficient": -0.2915
+      },
+      {
+        "feature": "cat__plan_id_P01",
+        "coefficient": -0.2901
+      },
+      {
+        "feature": "cat__auto_renew_No",
+        "coefficient": 0.289
+      }
+    ]
+  },
+  "persistence": {
+    "model_path": "outputs\\churn_model.joblib",
+    "threshold_path": "outputs\\churn_threshold.json",
+    "test_scores_path": "outputs\\test_scores.csv",
+    "reload_probabilities_equal": true,
+    "reload_predictions_equal": true,
+    "test_scores_rows": 480,
+    "test_scores_unique_ids": 480,
+    "test_scores_missing_probs": 0,
+    "test_scores_min_prob": 0.006471,
+    "test_scores_max_prob": 0.851877
+  }
+}

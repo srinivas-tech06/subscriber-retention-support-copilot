@@ -1,0 +1,32 @@
+{
+  "target_feature": "hours_watched_per_week",
+  "subsample_fraction": 0.8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ddof": 0,
+  "linear_regression": {
+    "coefficients": [
+      -5.7315,
+      -1.7122,
+      -4.8386,
+      -7.7364,
+      -4.7335
+    ],
+    "population_std": 1.9451
+  },
+  "ridge_alpha_30": {
+    "coefficients": [
+      13.2598,
+      15.5537,
+      13.5812,
+      13.0237,
+      13.7861
+    ],
+    "population_std": 0.8955
+  }
+}

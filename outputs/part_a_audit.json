@@ -1,0 +1,263 @@
+{
+  "subscribers": {
+    "file": "data\\raw\\subscribers.csv",
+    "columns": [
+      {
+        "column": "subscriber_id",
+        "dtype": "object",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "city",
+        "dtype": "object",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "plan_id",
+        "dtype": "object",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "tenure_months",
+        "dtype": "int64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "age",
+        "dtype": "float64",
+        "total_rows": 2415,
+        "missing_count": 99,
+        "missing_pct": 4.0994,
+        "null_count": 99,
+        "empty_string_count": 99,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "payment_mode",
+        "dtype": "object",
+        "total_rows": 2415,
+        "missing_count": 116,
+        "missing_pct": 4.8033,
+        "null_count": 116,
+        "empty_string_count": 116,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "auto_renew",
+        "dtype": "object",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "add_on_count",
+        "dtype": "int64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "monthly_recharge_inr",
+        "dtype": "int64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "hours_watched_per_week",
+        "dtype": "float64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "hd_hours_per_week",
+        "dtype": "float64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "sports_hours_per_week",
+        "dtype": "float64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "channels_watched",
+        "dtype": "int64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "support_calls_90d",
+        "dtype": "int64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "closure_request_logged",
+        "dtype": "object",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "next_cycle_recharge_inr",
+        "dtype": "float64",
+        "total_rows": 2415,
+        "missing_count": 516,
+        "missing_pct": 21.3665,
+        "null_count": 516,
+        "empty_string_count": 516,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "churned",
+        "dtype": "int64",
+        "total_rows": 2415,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      }
+    ],
+    "checkpoints": {
+      "total_rows": 2415,
+      "exact_duplicate_rows": 15,
+      "distinct_subscriber_id": 2400,
+      "blank_age": 99,
+      "invalid_age_non_numeric": 0,
+      "age_outside_10_100": 6,
+      "blank_payment_mode": 116,
+      "distinct_raw_city_spellings": 22,
+      "distinct_raw_auto_renew_spellings": 6,
+      "blank_next_cycle_recharge_inr": 516
+    }
+  },
+  "recharges": {
+    "file": "data\\raw\\recharges.csv",
+    "columns": [
+      {
+        "column": "recharge_id",
+        "dtype": "object",
+        "total_rows": 13055,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "subscriber_id",
+        "dtype": "object",
+        "total_rows": 13055,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "recharge_date",
+        "dtype": "object",
+        "total_rows": 13055,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "amount_inr",
+        "dtype": "object",
+        "total_rows": 13055,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "status",
+        "dtype": "object",
+        "total_rows": 13055,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      },
+      {
+        "column": "channel",
+        "dtype": "object",
+        "total_rows": 13055,
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "null_count": 0,
+        "empty_string_count": 0,
+        "whitespace_only_count": 0
+      }
+    ],
+    "checkpoints": {
+      "total_rows": 13055,
+      "exact_duplicate_rows": 60,
+      "distinct_recharge_id": 12995,
+      "non_numeric_amount_inr": 366,
+      "distinct_raw_status_spellings": 6,
+      "orphan_subscriber_ids_absent_from_subscribers": 10,
+      "orphan_recharge_rows": 10
+    }
+  }
+}

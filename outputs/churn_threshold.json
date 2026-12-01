@@ -1,0 +1,8 @@
+{
+  "selected_model": "random_forest",
+  "threshold": 0.3,
+  "fn_cost_inr": 1200,
+  "fp_cost_inr": 300,
+  "validation_cost_inr": 53100,
+  "tie_breaking_rule": "Minimum total_cost_inr; ties broken by lowest threshold (higher recall)."
+}

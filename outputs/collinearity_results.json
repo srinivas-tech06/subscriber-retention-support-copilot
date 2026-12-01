@@ -1,0 +1,126 @@
+{
+  "columns": [
+    "hours_watched_per_week",
+    "hd_hours_per_week",
+    "sports_hours_per_week",
+    "channels_watched",
+    "support_calls_90d"
+  ],
+  "threshold": 0.9,
+  "correlation_matrix": {
+    "hours_watched_per_week": {
+      "hours_watched_per_week": 1.0,
+      "hd_hours_per_week": 0.9788,
+      "sports_hours_per_week": 0.9469,
+      "channels_watched": 0.9378,
+      "support_calls_90d": 0.0058
+    },
+    "hd_hours_per_week": {
+      "hours_watched_per_week": 0.9788,
+      "hd_hours_per_week": 1.0,
+      "sports_hours_per_week": 0.9267,
+      "channels_watched": 0.9208,
+      "support_calls_90d": 0.0024
+    },
+    "sports_hours_per_week": {
+      "hours_watched_per_week": 0.9469,
+      "hd_hours_per_week": 0.9267,
+      "sports_hours_per_week": 1.0,
+      "channels_watched": 0.8914,
+      "support_calls_90d": 0.0129
+    },
+    "channels_watched": {
+      "hours_watched_per_week": 0.9378,
+      "hd_hours_per_week": 0.9208,
+      "sports_hours_per_week": 0.8914,
+      "channels_watched": 1.0,
+      "support_calls_90d": 0.0052
+    },
+    "support_calls_90d": {
+      "hours_watched_per_week": 0.0058,
+      "hd_hours_per_week": 0.0024,
+      "sports_hours_per_week": 0.0129,
+      "channels_watched": 0.0052,
+      "support_calls_90d": 1.0
+    }
+  },
+  "high_correlation_pairs": [
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "hd_hours_per_week",
+      "correlation": 0.9788
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9469
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9378
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9267
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9208
+    }
+  ],
+  "all_pairs": [
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "hd_hours_per_week",
+      "correlation": 0.9788
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9469
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9378
+    },
+    {
+      "feature_1": "hours_watched_per_week",
+      "feature_2": "support_calls_90d",
+      "correlation": 0.0058
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "sports_hours_per_week",
+      "correlation": 0.9267
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.9208
+    },
+    {
+      "feature_1": "hd_hours_per_week",
+      "feature_2": "support_calls_90d",
+      "correlation": 0.0024
+    },
+    {
+      "feature_1": "sports_hours_per_week",
+      "feature_2": "channels_watched",
+      "correlation": 0.8914
+    },
+    {
+      "feature_1": "sports_hours_per_week",
+      "feature_2": "support_calls_90d",
+      "correlation": 0.0129
+    },
+    {
+      "feature_1": "channels_watched",
+      "feature_2": "support_calls_90d",
+      "correlation": 0.0052
+    }
+  ]
+}

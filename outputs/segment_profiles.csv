@@ -1,0 +1,5 @@
+segment_id,subscriber_count,mean_tenure_months,mean_hours_watched_per_week,mean_monthly_recharge_inr,churn_count,churn_rate_pct,segment_name,recommended_action
+0,593,23.58,7.08,301.33,133,22.43,Established Budget Viewers,Retain with low-friction UPI auto-renew nudges and affordable regional add-ons.
+1,543,34.16,22.24,559.73,73,13.44,Regular Entertainment Users,Encourage auto-renew adoption and cross-sell sports or HD add-on packs.
+2,480,34.2,33.64,942.32,51,10.62,High-Value Premium Subscribers,Protect with VIP priority tech support and quarterly loyalty perks.
+3,784,6.32,14.85,513.51,257,32.78,New & At-Risk Subscribers,"Trigger early onboarding check-ins, auto-renew setup calls, and targeted pack trial offers."

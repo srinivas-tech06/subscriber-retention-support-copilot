@@ -1,0 +1,146 @@
+{
+  "q1_revenue_by_plan": [
+    {
+      "plan_name": "Premium",
+      "revenue_inr": 1471199,
+      "avg_recharge_inr": 860.35,
+      "subscriber_count": 339
+    },
+    {
+      "plan_name": "Standard",
+      "revenue_inr": 1323622,
+      "avg_recharge_inr": 492.6,
+      "subscriber_count": 559
+    },
+    {
+      "plan_name": "Standard HD",
+      "revenue_inr": 1283471,
+      "avg_recharge_inr": 645.61,
+      "subscriber_count": 407
+    },
+    {
+      "plan_name": "Premium Plus",
+      "revenue_inr": 1262398,
+      "avg_recharge_inr": 1075.3,
+      "subscriber_count": 228
+    },
+    {
+      "plan_name": "Basic",
+      "revenue_inr": 782554,
+      "avg_recharge_inr": 326.61,
+      "subscriber_count": 493
+    },
+    {
+      "plan_name": "Basic Lite",
+      "revenue_inr": 334329,
+      "avg_recharge_inr": 224.83,
+      "subscriber_count": 298
+    }
+  ],
+  "q1_pandas_verification_premium": {
+    "plan_name": "Premium",
+    "revenue_inr": 1471199,
+    "avg_recharge_inr": 860.35,
+    "subscriber_count": 339
+  },
+  "q2_never_recharged": {
+    "total_subscribers": 76,
+    "tenure_zero_subscribers": 68
+  },
+  "q3_city_rankings": {
+    "rank_1_counts_by_city": {
+      "Bengaluru": 10,
+      "Chennai": 10,
+      "Delhi": 5,
+      "Hyderabad": 5,
+      "Kolkata": 2,
+      "Mumbai": 6,
+      "Pune": 4
+    },
+    "row_number_1_counts_by_city": {
+      "Bengaluru": 1,
+      "Chennai": 1,
+      "Delhi": 1,
+      "Hyderabad": 1,
+      "Kolkata": 1,
+      "Mumbai": 1,
+      "Pune": 1
+    },
+    "kolkata_top_4": [
+      {
+        "city": "Kolkata",
+        "subscriber_id": "TP00074",
+        "total_inr": 6876,
+        "rnk": 1,
+        "dense_rnk": 1,
+        "row_num": 1
+      },
+      {
+        "city": "Kolkata",
+        "subscriber_id": "TP00917",
+        "total_inr": 6876,
+        "rnk": 1,
+        "dense_rnk": 1,
+        "row_num": 2
+      },
+      {
+        "city": "Kolkata",
+        "subscriber_id": "TP00143",
+        "total_inr": 6582,
+        "rnk": 3,
+        "dense_rnk": 2,
+        "row_num": 3
+      },
+      {
+        "city": "Kolkata",
+        "subscriber_id": "TP01355",
+        "total_inr": 6582,
+        "rnk": 3,
+        "dense_rnk": 2,
+        "row_num": 4
+      }
+    ]
+  },
+  "q4_running_total_tp00010": {
+    "row_count": 5,
+    "final_running_total_inr": 2490,
+    "parameterized_query_matches": true,
+    "rows": [
+      {
+        "recharge_id": "R000053",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2025-10-15",
+        "amount_inr": 498,
+        "running_total_inr": 498
+      },
+      {
+        "recharge_id": "R000055",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2025-12-15",
+        "amount_inr": 498,
+        "running_total_inr": 996
+      },
+      {
+        "recharge_id": "R000056",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2026-01-15",
+        "amount_inr": 498,
+        "running_total_inr": 1494
+      },
+      {
+        "recharge_id": "R000057",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2026-02-15",
+        "amount_inr": 498,
+        "running_total_inr": 1992
+      },
+      {
+        "recharge_id": "R000058",
+        "subscriber_id": "TP00010",
+        "recharge_date": "2026-03-13",
+        "amount_inr": 498,
+        "running_total_inr": 2490
+      }
+    ]
+  }
+}
